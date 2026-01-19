@@ -39,7 +39,7 @@ spring:
         mode: channel
 
   datasource:
-    url: jdbc:postgresql://tipashopstreaminguser.cf6qwo2c6m6g.ap-southeast-1.rds.amazonaws.com:5432/chatdata
+    url: jdbcs:postgresql://tipashopstreaminguser.cf6qwo2c6m6g.ap-southeast-1.rds.amazonaws.com:5432/chatdata
     username: NTP55
     password: Ntphat2003
     driver-class-name: org.postgresql.Driver
@@ -81,5 +81,5 @@ products:
 gemini:
   model: gemini-2.5-flash
   api:
-    key: AIzaSyAy7c_aBrd-Bhl2q-5Y8oYorTSy6MA0oFw
+    key: sAIzaSyAy7c_aBrd-Bhl2q-5Y8oYorTSy6MA0oFw
 
