@@ -1,0 +1,85 @@
+server:
+  port: 8085
+
+spring:
+
+  application:
+    name: chat-webflux-service
+  webflux:
+    base-path: /
+
+  rabbitmq:
+    #    host: armadillo.rmq.cloudamqp.com
+    #    port: 5671
+    #    username: yrlaouon
+    #    password: Bw6Btbj6Nw8zMg9eF4kxFlFZGUuy6MSj
+    #    virtual-host: yrlaouon
+    host: armadillo.rmq.cloudamqp.com
+    port: 5671
+    username: oqobpzda
+    password: P0JKtHg7c8e5T_BdBHLtJsIk0q0dFk8B
+    virtual-host: oqobpzda
+    ssl:
+      enabled: true
+    connection-timeout: 30000
+    requested-heartbeat: 60
+    listener:
+      simple:
+        concurrency: 20
+        max-concurrency: 100
+        prefetch: 500
+        acknowledge-mode: auto
+    template:
+      mandatory: true
+      reply-timeout: 5000
+    cache:
+      channel:
+        size: 10
+      connection:
+        mode: channel
+
+  datasource:
+    url: jdbc:postgresql://tipashopstreaminguser.cf6qwo2c6m6g.ap-southeast-1.rds.amazonaws.com:5432/chatdata
+    username: NTP55
+    password: Ntphat2003
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 50
+      idle-timeout: 900000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      pool-name: AnalyticsHikariPool
+      data-source-properties:
+        prepStmtCacheSize: 500
+        prepStmtCacheSqlLimit: 2048
+      exception-override-class-name: software.amazon.jdbc.util.HikariCPSQLException
+
+  jooq:
+    sql-dialect: POSTGRES
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+logging:
+  level:
+    root: INFO
+    com.tipa.chat: DEBUG
+    com.tipa.chat.websocket: DEBUG
+    com.tipa.chat.service: DEBUG
+    org.springframework.web.reactive.socket: DEBUG
+    org.springframework.web.reactive.handler: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+products:
+  csv:
+    path: src/main/resources/Danh_Sach_San_Pham.csv
+
+gemini:
+  model: gemini-2.5-flash
+  api:
+    key: AIzaSyAy7c_aBrd-Bhl2q-5Y8oYorTSy6MA0oFw
+
