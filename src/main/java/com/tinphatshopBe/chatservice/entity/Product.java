@@ -3,6 +3,7 @@ package com.tinphatshopBe.chatservice.entity;
 public record Product(
         String id,
         String tenSanPham,
+        String tenSlug,
         String moTa,
         String linkHinhAnh,
         String thuongHieu,

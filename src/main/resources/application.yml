@@ -39,24 +39,27 @@ spring:
         mode: channel
 
   datasource:
-    url: jdbc:postgresql://tipashopstreaminguser.cf6qwo2c6m6gs.ap-southeast-1.rds.amazonaws.com:5432/chatdata
+    url: jdbc:postgresql://103.15.50.132:5432/chatdata
     username: NTP55
     password: Ntphat2003
     driver-class-name: org.postgresql.Driver
     hikari:
-      minimum-idle: 5
-      maximum-pool-size: 50
-      idle-timeout: 900000
-      max-lifetime: 1800000
-      connection-timeout: 30000
-      pool-name: AnalyticsHikariPool
+      minimum-idle: 2
+      maximum-pool-size: 10
+      idle-timeout: 300000
+      max-lifetime: 600000
+      connection-timeout: 20000
+      pool-name: LocalPromotionPool
       data-source-properties:
-        prepStmtCacheSize: 500
+        prepStmtCacheSize: 250
         prepStmtCacheSqlLimit: 2048
-      exception-override-class-name: software.amazon.jdbc.util.HikariCPSQLException
 
   jooq:
     sql-dialect: POSTGRES
+
+  data:
+    mongodb:
+      uri: mongodb://NTP55:Ntphat2003@103.15.50.132:27017/ecommerceApp?authSource=ecommerceApp
 
   jackson:
     serialization:
@@ -80,6 +83,7 @@ products:
 
 gemini:
   model: gemini-2.5-flash
+  model2: gemini-3-flash-preview
   api:
-    key: AIzaSyAy7c_aBrd-Bhl2q-5Y8oYorTSy6MA0osFw
+    key: AIzaSyAy7c_aBrd-Bhl2q-5Y8oYorTSy6MA0oFw
 

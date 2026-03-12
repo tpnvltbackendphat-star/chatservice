@@ -26,7 +26,7 @@ import java.util.*;
 public class GeminiChatService {
     @Value("${gemini.api.key}")
     private String apiKey;
-    @Value("${gemini.model}")
+    @Value("${gemini.model2}")
     private String modelName;
     private final SimpleVectorSearch vectorSearch;
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -54,7 +54,7 @@ public class GeminiChatService {
                     Product product = new Product(
                             values[0], values[1], values[2], values[3], values[4],
                             values[5], values[6], values[7], values[8], values[9],
-                            values[10], values[11], values[12], values[13]
+                            values[10], values[11], values[12], values[13], values[14]
                     );
                     allProducts.add(product);
                 }
@@ -114,9 +114,10 @@ public class GeminiChatService {
         context.append("SẢN PHẨM LIÊN QUAN (Dùng thông tin này để trả lời):\n\n");
         for (Product p : products) {
             context.append(String.format(
-                    "• ID: %s | Tên: %s | Thương hiệu: %s | Mã SP: %s | Giá: %s | Kho: %s | Ảnh: %s | DM: %s > %s\n",
+                    "• ID: %s | Tên: %s | Tên Slug: %s | Thương hiệu: %s | Mã SP: %s | Giá: %s | Kho: %s | Ảnh: %s | DM: %s > %s\n",
                     p.id(),
                     p.tenSanPham().isEmpty() ? "Sản phẩm không tên" : p.tenSanPham(),
+                    p.tenSlug(),
                     p.thuongHieu(),
                     p.maSanPham(),
                     formatPrice(p.getGiaMoiAsLong()),
@@ -165,6 +166,7 @@ public class GeminiChatService {
         {
           "id": "ID từ dữ liệu",
           "name": "Tên sản phẩm",
+          "slug": "Tên slug của sản phẩm"
           "price": "Giá mới (VNĐ)",
           "originalPrice": "Giá cũ nếu có",
           "discount": "% giảm nếu có",
@@ -181,7 +183,7 @@ public class GeminiChatService {
     - "products": Tối đa 4-6 sản phẩm CÒN HÀNG, lấy chính xác từ dữ liệu
     - "suggestions": 2-3 câu hỏi gợi ý liên quan để khách tiếp tục hỏi
     - KHÔNG hiển thị tồn kho trong output
-    - Link sản phẩm: https://tipashop.com/product/[ID]
+    - Link sản phẩm: https://tipashop.com/san-pham/[slug]
     
     VÍ DỤ GỢI Ý SUGGESTIONS:
     - Nếu khách hỏi bột giặt: ["Xem thêm nước xả", "So sánh OMO và Surf", "Combo tiết kiệm"]
@@ -226,7 +228,7 @@ public class GeminiChatService {
                         card.setName(original.tenSanPham());
                         card.setPrice(formatPrice(original.getGiaMoiAsLong()));
                         card.setImage(original.linkHinhAnh());
-                        card.setLink("https://tipashop.com/product/" + original.id());
+                        card.setLink("https://tipashop.com/san-pham/" + original.tenSlug());
                         card.setBrand(original.thuongHieu());
                         card.setCategory(original.danhMuc());
                         products.add(card);

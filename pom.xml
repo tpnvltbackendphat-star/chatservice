@@ -90,6 +90,15 @@
             <groupId>io.projectreactor</groupId>
             <artifactId>reactor-core</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.6.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
+        </dependency>
 	</dependencies>
 
 	<build>
@@ -131,11 +140,10 @@
                 <configuration>
                     <jdbc>
                         <driver>org.postgresql.Driver</driver>
-                        <url>jdbc:postgresql://tipashopstreaminguser.cf6qwo2c6m6g.ap-southeast-1.rds.amazonaws.com:5432/chatdata?ssl=true&amp;sslmode=require</url>
+                        <url>jdbc:postgresql://103.15.50.132:5432/chatdata</url>
                         <user>NTP55</user>
                         <password>Ntphat2003</password>
                     </jdbc>
-
                     <generator>
                         <database>
                             <name>org.jooq.meta.postgres.PostgresDatabase</name>
