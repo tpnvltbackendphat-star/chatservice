@@ -1,0 +1,68 @@
+name: CI/CD Pipeline ChatService
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ngotanphat2003/chatservice:latest
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Config Files
+        run: |
+          cat << 'EOF' > application.yml
+          ${{ secrets.APPLICATION_YML }}
+          EOF
+
+      - name: Copy config files to server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          source: "application.yml"
+          target: "/root/chatservice-config/"
+
+      - name: SSH into server and deploy
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            docker pull ngotanphat2003/chatservice:latest
+            
+            docker stop chatservice || true
+            docker rm chatservice || true
+            
+            # Updated name, ports, volume folder, and image name!
+            docker run -d \
+              --name chatservice \
+              --network tipashop-net \
+              -p 8085:8085 \
+              -v /root/chatservice-config/application.yml:/app/application.yml \
+              -e SPRING_CONFIG_LOCATION=file:/app/application.yml \
+              ngotanphat2003/chatservice:latest
+            
+            docker image prune -f

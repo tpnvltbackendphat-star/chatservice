@@ -36,7 +36,7 @@ public class GeminiChatController {
                 .map(ResponseEntity::ok)
                 .onErrorResume(e -> {
                     ChatResponse errorResponse = new ChatResponse();
-                    errorResponse.setMessage("Xin lỗi, em đang gặp sự cố. Vui lòng thử lại!");
+                    errorResponse.setMessage("Xin lỗi, em đang gặp sự cố. Vui lòng thử lại giúp em ạ!");
                     errorResponse.setProducts(List.of());
                     errorResponse.setSuggestions(List.of("Thử lại", "Tìm sản phẩm khác"));
                     errorResponse.setTimestamp(System.currentTimeMillis());
